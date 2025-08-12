@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>YouTube Popular Videos</title>
+<style>
+body { font-family: Arial; margin: 20px; }
+input { width: 60%; padding: 8px; }
+button { padding: 8px 12px; }
+.card { border: 1px solid #ccc; padding: 10px; margin: 10px 0; }
+</style>
+</head>
+<body>
+<h1>Top 10 Videos</h1>
+<input id="channelUrl" placeholder="Enter YouTube channel URL">
+<button onclick="getPopular()">Get Popular Videos</button>
+<div id="results"></div>
+
+<script>
+async function getPopular() {
+    const url = document.getElementById("channelUrl").value;
+    const res = await fetch(`https://YOUR_BACKEND_URL/popular?url=${encodeURIComponent(url)}`);
+    const data = await res.json();
+    const container = document.getElementById("results");
+    container.innerHTML = "";
+    data.forEach(v => {
+        container.innerHTML += `
+            <div class="card">
+                <a href="${v.url}" target="_blank"><strong>${v.title}</strong></a><br>
+                📅 ${new Date(v.date).toLocaleDateString()}<br>
+                👁️ ${v.views.toLocaleString()} views<br>
+                👍 ${v.likes.toLocaleString()} likes<br>
+                💬 ${v.comments.toLocaleString()} comments
+            </div>
+        `;
+    });
+}
+</script>
+</body>
+</html>
